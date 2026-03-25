@@ -1,0 +1,122 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="container-fluid">
+
+    <h3 class="mb-4 fw-bold">📊 Dashboard</h3>
+
+    <div class="row">
+
+        <!-- Total Tools -->
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-primary shadow rounded">
+                <div class="card-body">
+                    <h5>Total Tools</h5>
+                    <h2>@ViewBag.TotalTools</h2>
+                    <i class="bi bi-tools fs-1 float-end"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Available -->
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-success shadow rounded">
+                <div class="card-body">
+                    <h5>Available</h5>
+                    <h2>@ViewBag.AvailableTools</h2>
+                    <i class="bi bi-check-circle fs-1 float-end"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Issued -->
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-warning shadow rounded">
+                <div class="card-body">
+                    <h5>Issued</h5>
+                    <h2>@ViewBag.IssuedTools</h2>
+                    <i class="bi bi-box-arrow-right fs-1 float-end"></i>
+                </div>
+            </div>
+        </div>
+
+        <!-- Maintenance -->
+        <div class="col-md-3 mb-3">
+            <div class="card text-white bg-danger shadow rounded">
+                <div class="card-body">
+                    <h5>Maintenance</h5>
+                    <h2>@ViewBag.MaintenanceTools</h2>
+                    <i class="bi bi-wrench fs-1 float-end"></i>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Extra Section -->
+    <div class="row mt-4">
+
+        <div class="col-md-6">
+            <div class="card shadow rounded">
+                <div class="card-header bg-dark text-white">
+                    Recent Activity
+                </div>
+                <div class="card-body">
+                    <p>✔ Tools added</p>
+                    <p>✔ Tools issued</p>
+                    <p>✔ Maintenance updates</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow rounded">
+                <div class="card-header bg-info text-white">
+                    System Info
+                </div>
+                <div class="card-body">
+                    <p><b>Project:</b> Power Tools Management</p>
+                    <p><b>Admin:</b> Varsha</p>
+                    <p><b>Status:</b> Running ✅</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="row mt-4">
+
+        <!-- Total Income -->
+        <div class="col-md-4 mb-3">
+            <div class="card bg-success text-white shadow">
+                <div class="card-body">
+                    <h5>💰 Total Income</h5>
+                    <h3>₹ @ViewBag.TotalIncome</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pending Payments -->
+        <div class="col-md-4 mb-3">
+            <div class="card bg-warning text-dark shadow">
+                <div class="card-body">
+                    <h5>⚠ Pending Payments</h5>
+                    <h3>@ViewBag.PendingPayments</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Total Payments -->
+        <div class="col-md-4 mb-3">
+            <div class="card bg-primary text-white shadow">
+                <div class="card-body">
+                    <h5>📊 Total Payments</h5>
+                    <h3>@ViewBag.TotalPayments</h3>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</div>

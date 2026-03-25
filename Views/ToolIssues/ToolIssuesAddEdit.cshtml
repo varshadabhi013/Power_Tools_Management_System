@@ -1,0 +1,41 @@
+﻿@model Power_Tools_Management_System.Models.ToolIssue
+
+<h2>@(Model.IssueId == 0 ? "Issue Tool" : "Edit Issue")</h2>
+
+<form asp-action="Save">
+
+    <input type="hidden" asp-for="IssueId" />
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <!-- Tool -->
+    <select asp-for="ToolId" class="form-control mb-2">
+        <option value="">Select Tool</option>
+        @foreach (var item in ViewBag.ToolList)
+        {
+            <option value="@item.ToolId">@item.ToolName</option>
+        }
+    </select>
+
+    <!-- Issued To -->
+    <input asp-for="IssuedTo" class="form-control mb-2" placeholder="Issued To" />
+
+    <!-- Issue Date -->
+    <input asp-for="IssueDate" type="date" class="form-control mb-2"
+           value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+
+    <!-- Status -->
+    <select asp-for="Status" class="form-control mb-2">
+        <option value="">Select Status</option>
+        <option value="Not Returned">Not Returned</option>
+        <option value="Returned">Returned</option>
+    </select>
+
+    <button class="btn btn-success">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

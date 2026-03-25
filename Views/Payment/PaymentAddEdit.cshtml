@@ -1,0 +1,49 @@
+﻿@model Power_Tools_Management_System.Models.Payment
+
+<h3>💰 Add Payment</h3>
+
+<form asp-action="Save">
+
+    <input type="hidden" asp-for="PaymentId" />
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <!-- Issue -->
+    <select asp-for="IssueId" class="form-control mb-2">
+        <option value="">Select Issue</option>
+        @foreach (var item in ViewBag.IssueList)
+        {
+            <option value="@item.IssueId">
+                @item.Name (@item.ToolName)
+            </option>
+        }
+    </select>
+
+    <!-- Name -->
+    <input asp-for="IssuedTo" class="form-control mb-2" placeholder="Person Name" />
+
+    <!-- Amount -->
+    <input asp-for="Amount" class="form-control mb-2" placeholder="Amount" />
+
+    <!-- Status -->
+    <select asp-for="PaymentStatus" class="form-control mb-2">
+        <option value="">Select Status</option>
+        <option>Paid</option>
+        <option>Pending</option>
+    </select>
+
+    <!-- Date -->
+    <input asp-for="PaymentDate" type="date" class="form-control mb-2"
+           value="@DateTime.Now.ToString("yyyy-MM-dd")" />
+
+    <!-- Description -->
+    <textarea asp-for="Description" class="form-control mb-2"></textarea>
+
+    <button class="btn btn-success">Save</button>
+    <a asp-action="Index" class="btn btn-secondary">Back</a>
+
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

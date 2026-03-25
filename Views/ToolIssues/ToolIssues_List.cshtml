@@ -1,0 +1,40 @@
+﻿@model System.Data.DataTable
+
+<h2>Tool Issues</h2>
+
+<a asp-action="ToolIssuesAddEdit" class="btn btn-primary mb-3">+ Issue Tool</a>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Tool</th>
+            <th>Issued To</th>
+            <th>Issue Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (System.Data.DataRow row in Model.Rows)
+        {
+            <tr>
+                <td>@row["ToolName"]</td>
+                <td>@row["IssuedTo"]</td>
+                <td>@row["IssueDate"]</td>
+                <td>@row["Status"]</td>
+                <td>
+                    <a asp-action="ToolIssuesAddEdit" asp-route-IssueId="@row["IssueId"]" class="btn btn-warning btn-sm">Edit</a>
+
+                    @if (row["Status"].ToString() == "Not Returned")
+                    {
+                        <a asp-action="ReturnTool" asp-route-IssueId="@row["IssueId"]" class="btn btn-success btn-sm">Return</a>
+                    }
+
+                    <a asp-action="Delete" asp-route-IssueId="@row["IssueId"]" class="btn btn-danger btn-sm"
+                       onclick="return confirm('Delete this record?');">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

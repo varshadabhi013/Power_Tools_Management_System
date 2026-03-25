@@ -1,0 +1,34 @@
+﻿@model System.Data.DataTable
+
+<h2>Maintenance List</h2>
+
+<a asp-action="MaintenanceAddEdit" class="btn btn-primary mb-3">+ Add Maintenance</a>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Tool</th>
+            <th>Problem</th>
+            <th>Start</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (System.Data.DataRow row in Model.Rows)
+        {
+            <tr>
+                <td>@row["ToolName"]</td>
+                <td>@row["ProblemDescription"]</td>
+                <td>@row["StartDate"]</td>
+                <td>@row["Status"]</td>
+                <td>
+                    <a asp-action="MaintenanceAddEdit" asp-route-MaintenanceId="@row["MaintenanceId"]" class="btn btn-warning btn-sm">Edit</a>
+                    <a asp-action="Delete" asp-route-MaintenanceId="@row["MaintenanceId"]" class="btn btn-danger btn-sm"
+                       onclick="return confirm('Delete this record?');">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

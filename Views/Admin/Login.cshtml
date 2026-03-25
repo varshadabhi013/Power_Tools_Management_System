@@ -1,0 +1,45 @@
+﻿@model Power_Tools_Management_System.Models.Admin
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Login</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+</head>
+
+<body class="bg-light">
+
+    <div class="container d-flex justify-content-center align-items-center vh-100">
+
+        <div class="card shadow p-4" style="width:350px;">
+            <h3 class="text-center mb-3">🔐 Admin Login</h3>
+
+            <form asp-action="Login">
+
+                <div asp-validation-summary="All" class="text-danger"></div>
+
+                @if (ViewBag.Error != null)
+                {
+                    <div class="alert alert-danger">@ViewBag.Error</div>
+                }
+
+                <!-- Username -->
+                <input asp-for="Username" class="form-control mb-2" placeholder="Username" />
+
+                <!-- Password -->
+                <input asp-for="PasswordHash" type="password" class="form-control mb-3" placeholder="Password" />
+
+                <button class="btn btn-primary w-100">Login</button>
+            </form>
+        </div>
+
+    </div>
+
+    <partial name="_ValidationScriptsPartial" />
+
+</body>
+</html>

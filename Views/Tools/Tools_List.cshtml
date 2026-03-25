@@ -1,0 +1,56 @@
+﻿@*
+    For more information on enabling MVC for empty projects, visit https://go.microsoft.com/fwlink/?LinkID=397860
+*@
+@{
+}
+@model System.Data.DataTable
+
+@{
+    ViewData["Title"] = "Tools List";
+}
+
+<h2 class="mb-3">Tools List</h2>
+
+<a asp-action="ToolsAddEdit" class="btn btn-primary mb-3">+ Add Tool</a>
+
+<table class="table table-bordered table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Tool Name</th>
+            <th>Brand</th>
+            <th>Price</th>
+            <th>Quantity</th>
+            <th>Status</th>
+            <th style="width:150px;">Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @if (Model.Rows.Count > 0)
+        {
+            foreach (System.Data.DataRow row in Model.Rows)
+            {
+                <tr>
+                    <td>@row["ToolName"]</td>
+                    <td>@row["Brand"]</td>
+                    <td>@row["Price"]</td>
+                    <td>@row["Quantity"]</td>
+                    <td>@row["Status"]</td>
+                    <td>
+                        <a asp-action="ToolsAddEdit" asp-route-ToolId="@row["ToolId"]" class="btn btn-warning btn-sm">Edit</a>
+                        <a asp-action="Delete" asp-route-ToolId="@row["ToolId"]" class="btn btn-danger btn-sm"
+                           onclick="return confirm('Are you sure to delete this tool?');">
+                            Delete
+                        </a>
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="6" class="text-center text-muted">No data found</td>
+            </tr>
+        }
+    </tbody>
+</table>

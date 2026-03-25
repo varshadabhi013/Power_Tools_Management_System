@@ -1,0 +1,36 @@
+﻿@model System.Data.DataTable
+
+<h2>💰 Payment List</h2>
+
+<a asp-action="PaymentAddEdit" class="btn btn-primary mb-3">+ Add Payment</a>
+
+<table class="table table-bordered">
+    <thead class="table-dark">
+        <tr>
+            <th>Name</th>
+            <th>Amount</th>
+            <th>Status</th>
+            <th>Date</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        @foreach (System.Data.DataRow row in Model.Rows)
+        {
+            <tr>
+                <td>@row["IssuedTo"]</td>
+                <td>₹ @row["Amount"]</td>
+                <td>@row["PaymentStatus"]</td>
+                <td>@Convert.ToDateTime(row["PaymentDate"]).ToString("dd-MM-yyyy")</td>
+                <td>
+                    <a asp-action="PaymentAddEdit" asp-route-PaymentId="@row["PaymentId"]" class="btn btn-warning btn-sm">Edit</a>
+
+                    <a asp-action="Delete" asp-route-PaymentId="@row["PaymentId"]"
+                       class="btn btn-danger btn-sm"
+                       onclick="return confirm('Delete?')">Delete</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
